@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 from tqdm import tqdm
 import sys
 
-from config import EXCHANGE_RATES
+from config import EXCHANGE_RATES, CHANNEL_RISK_SCORES
 
 
 def build_node_features_gpu(df, all_accts, device):
@@ -221,10 +221,7 @@ def BuildGraphData(df_transaction, all_accts, df_alert, df_predict, device):
     df['is_unknown_channel'] = (df['channel_type'] == 'UNK').astype(int)
     df['is_mobile_banking'] = (df['channel_type'] == '03').astype(int)
     df['is_online_channel'] = df['channel_type'].isin(['03', '04', '07']).astype(int)
-    df['channel_risk_score'] = df['channel_type'].map({
-        'UNK': 3, '03': 2, '04': 2, '07': 2,
-        '01': 1, '02': 0, '06': 1, '08': 0
-    }).fillna(1)
+    df['channel_risk_score'] = df['channel_type'].map(CHANNEL_RISK_SCORES).fillna(2)
 
     # 自我交易特徵
     df['is_self_txn_unknown'] = (df['is_self_txn'] == 'UNK').astype(int)

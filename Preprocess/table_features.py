@@ -36,26 +36,12 @@ import json
 import random
 from scipy import stats
 from scipy.stats import entropy
+import sys
 
-EXCHANGE_RATES = {
-    # Exchange rates reference (October 2025 midpoint)
-    'TWD': 1.0000,
-    'USD': 30.6100,
-    'EUR': 35.5200,
-    'JPY': 0.2243,
-    'CNY': 4.4981,
-    'AUD': 20.0160,
-    'GBP': 40.9006,
-    'NZD': 17.5789,
-    'HKD': 3.9449,
-    'CAD': 20.0160,
-    'SGD': 23.6395,
-    'THB': 0.9400,
-    'ZAR': 1.7700,
-    'CHF': 38.1400,
-    'SEK': 3.2000,
-    'MXN': 1.6641
-}
+from pathlib import Path
+sys.path.append(str(Path(__file__).parent.parent))
+
+from config import EXCHANGE_RATES, CHANNEL_RISK_SCORES
 
 def BuildTableFeatures(df):
     """
@@ -247,16 +233,7 @@ def _build_behavior_change_features(df):
     df['is_counter'] = (df['channel_type'] == '02').astype(int)
 
     # 通路風險評分
-    df['channel_risk_score'] = df['channel_type'].map({
-        'UNK': 4,   # 未知通路最高風險
-        '03': 2,    # 行動銀行中等風險
-        '04': 2,    # 網路銀行中等風險
-        '07': 3,    # 電子支付較高風險
-        '01': 1,    # ATM 低風險
-        '02': 0,    # 櫃檯最低風險
-        '06': 1,    # eATM 低風險
-        '08': 0,    # 系統排程最低風險
-    }).fillna(2)
+    df['channel_risk_score'] = df['channel_type'].map(CHANNEL_RISK_SCORES).fillna(2)
 
     # 自我交易特徵
     df['is_self_txn_unknown'] = (df['is_self_txn'] == 'UNK').astype(int)
@@ -1038,10 +1015,7 @@ def BuildGraphData(df_transaction, all_accts, df_alert, df_predict, device):
     df['is_unknown_channel'] = (df['channel_type'] == 'UNK').astype(int)
     df['is_mobile_banking'] = (df['channel_type'] == '03').astype(int)
     df['is_online_channel'] = df['channel_type'].isin(['03', '04', '07']).astype(int)
-    df['channel_risk_score'] = df['channel_type'].map({
-        'UNK': 3, '03': 2, '04': 2, '07': 2,
-        '01': 1, '02': 0, '06': 1, '08': 0
-    }).fillna(1)
+    df['channel_risk_score'] = df['channel_type'].map(CHANNEL_RISK_SCORES).fillna(2)
 
     # 自我交易特徵
     df['is_self_txn_unknown'] = (df['is_self_txn'] == 'UNK').astype(int)

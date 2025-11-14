@@ -45,15 +45,15 @@ def ask_ensemble_count():
     print("\n" + "=" * 50)
     print("ENSEMBLE MODEL CONFIGURATION")
     print("=" * 50)
-    print("集成學習說明：")
-    print("  • 訓練多個集成模型並平均預測結果")
-    print("  • 可提升預測穩定性和泛化能力")
-    print("  • 建議數量：5 個集成模型（平衡效果與時間）")
-    print("  • 範圍：1-10 個集成模型")
+    print("Ensemble Learning:")
+    print("  • Train multiple models and average predictions")
+    print("  • Improves prediction stability and generalization")
+    print("  • Recommended: 5 models (balance between quality and time)")
+    print("  • Range: 1-10 models")
     print("=" * 50)
     
     while True:
-        count_input = input("\n請輸入集成模型數量 (直接按 Enter 使用預設值 5): ").strip()
+        count_input = input("\nEnter ensemble count (press Enter for default 5): ").strip()
         
         if count_input == '':
             count = 5
@@ -62,14 +62,14 @@ def ask_ensemble_count():
             try:
                 count = int(count_input)
                 if count < 1 or count > 10:
-                    print("⚠️  請輸入 1-10 之間的整數")
+                    print("⚠️  Please enter an integer between 1-10")
                     continue
                 break
             except ValueError:
-                print("⚠️  請輸入有效的整數")
+                print("⚠️  Please enter a valid integer")
                 continue
     
-    print(f"\n✓ 將訓練 {count} 個集成模型並平均預測結果")
+    print(f"\n✓ Will train {count} ensemble models and average predictions")
     print("=" * 50)
     return count
 
