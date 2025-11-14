@@ -1,0 +1,32 @@
+# Python 版本要求: Python 3.11
+
+# 核心套件
+pandas==2.1.4
+numpy==1.26.2
+scikit-learn==1.3.2
+
+# 機器學習模型
+xgboost==2.0.3
+imbalanced-learn==0.11.0
+
+# 深度學習 (GNN)
+# 注意：請先手動安裝 PyTorch（根據你的 CUDA 版本）
+# PyTorch 2.1.x: pip install torch==2.1.2 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# PyTorch 2.7.x: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+torch>=2.1.0
+torch-geometric>=2.4.0
+
+# PyTorch Geometric 依賴套件
+# 注意：這些套件需要從 PyG 專用倉庫安裝，請依照 README.md 的安裝步驟操作
+
+# 資料處理與分析
+scipy==1.11.4
+
+# 工具
+matplotlib==3.8.2
+seaborn==0.13.0
+tqdm==4.66.1
+
+# Jupyter (選用，用於 EDA)
+jupyter==1.0.0
+ipykernel==6.27.1
